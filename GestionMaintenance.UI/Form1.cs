@@ -122,7 +122,7 @@ namespace GestionMaintenance.UI
             AjouterNavigation(sidebar, "Équipements", 180, AfficherEquipements);
 
             AjouterNavigation(sidebar, "Techniciens", 235,
-                () => AfficherModule("Techniciens"));
+                AfficherTechniciens);
 
             AjouterNavigation(sidebar, "Pièces détachées", 290,
                 () => AfficherModule("Pièces détachées"));
@@ -203,6 +203,22 @@ namespace GestionMaintenance.UI
             };
 
             contenu.Controls.Add(message);
+        }
+
+        // ================= TECHNICIENS =================
+
+        private void AfficherTechniciens()
+        {
+            contenu.Controls.Clear();
+
+            // FormTechniciens doit être un UserControl situé dans
+            // le namespace GestionMaintenance.UI.
+            var formulaire = new FormTechniciens
+            {
+                Dock = DockStyle.Fill
+            };
+
+            contenu.Controls.Add(formulaire);
         }
 
         // ================= DASHBOARD =================
