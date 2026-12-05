@@ -37,7 +37,9 @@ namespace GestionMaintenance.UI
                     AppContext.BaseDirectory,
                     "..", "..", "..", ".."));
 
-            return Path.Combine(dossierProjet, "gestion-maintenance.db");
+            return Path.Combine(
+                dossierProjet,
+                "gestion-maintenance.db");
         }
 
         public Form1()
@@ -59,6 +61,7 @@ namespace GestionMaintenance.UI
                     Path.GetDirectoryName(cheminBD)!);
 
                 using var db = CreerContexte();
+
                 db.Database.Migrate();
 
                 ChargerEquipements();
@@ -74,7 +77,9 @@ namespace GestionMaintenance.UI
             }
         }
 
-        // ================= BASE DE DONNEES =================
+        // =========================================
+        // BASE DE DONNEES
+        // =========================================
 
         private AppDbContext CreerContexte()
         {
@@ -96,7 +101,9 @@ namespace GestionMaintenance.UI
                 .ToList();
         }
 
-        // ================= INTERFACE PRINCIPALE =================
+        // =========================================
+        // INTERFACE PRINCIPALE
+        // =========================================
 
         private void CreerInterface()
         {
@@ -118,16 +125,21 @@ namespace GestionMaintenance.UI
 
             sidebar.Controls.Add(logo);
 
-            AjouterNavigation(sidebar, "Dashboard", 125, AfficherDashboard);
-            AjouterNavigation(sidebar, "Équipements", 180, AfficherEquipements);
+            AjouterNavigation(
+                sidebar, "Dashboard", 125, AfficherDashboard);
 
-            AjouterNavigation(sidebar, "Techniciens", 235,
-                AfficherTechniciens);
+            AjouterNavigation(
+                sidebar, "Équipements", 180, AfficherEquipements);
 
-            AjouterNavigation(sidebar, "Pièces détachées", 290,
-                () => AfficherModule("Pièces détachées"));
+            AjouterNavigation(
+                sidebar, "Techniciens", 235, AfficherTechniciens);
 
-            AjouterNavigation(sidebar, "Interventions", 345,
+            AjouterNavigation(
+                sidebar, "Pièces détachées", 290,
+                AfficherPiecesDetachees);
+
+            AjouterNavigation(
+                sidebar, "Interventions", 345,
                 () => AfficherModule("Interventions"));
 
             Label pied = new Label
@@ -167,6 +179,7 @@ namespace GestionMaintenance.UI
             };
 
             bouton.FlatAppearance.BorderSize = 0;
+
             bouton.FlatAppearance.MouseOverBackColor =
                 Color.FromArgb(48, 65, 95);
 
@@ -190,6 +203,7 @@ namespace GestionMaintenance.UI
         private void AfficherModule(string nom)
         {
             contenu.Controls.Clear();
+
             contenu.Controls.Add(CreerTitre(nom));
 
             Label message = new Label
@@ -205,14 +219,14 @@ namespace GestionMaintenance.UI
             contenu.Controls.Add(message);
         }
 
-        // ================= TECHNICIENS =================
+        // =========================================
+        // TECHNICIENS
+        // =========================================
 
         private void AfficherTechniciens()
         {
             contenu.Controls.Clear();
 
-            // FormTechniciens doit être un UserControl situé dans
-            // le namespace GestionMaintenance.UI.
             var formulaire = new FormTechniciens
             {
                 Dock = DockStyle.Fill
@@ -221,12 +235,33 @@ namespace GestionMaintenance.UI
             contenu.Controls.Add(formulaire);
         }
 
-        // ================= DASHBOARD =================
+        // =========================================
+        // PIECES DETACHEES
+        // =========================================
+
+        private void AfficherPiecesDetachees()
+        {
+            contenu.Controls.Clear();
+
+            var formulaire = new FormPiecesDetachees(
+                CreerContexte)
+            {
+                Dock = DockStyle.Fill
+            };
+
+            contenu.Controls.Add(formulaire);
+        }
+
+        // =========================================
+        // DASHBOARD
+        // =========================================
 
         private void AfficherDashboard()
         {
             contenu.Controls.Clear();
-            contenu.Controls.Add(CreerTitre("Tableau de bord"));
+
+            contenu.Controls.Add(
+                CreerTitre("Tableau de bord"));
 
             Label sousTitre = new Label
             {
@@ -252,19 +287,29 @@ namespace GestionMaintenance.UI
             int horsService = listeEquipements.Count(
                 e => e.Statut == StatutEquipement.HorsService);
 
-            AjouterCarte("Total équipements", total.ToString(),
+            AjouterCarte(
+                "Total équipements",
+                total.ToString(),
                 Color.FromArgb(37, 99, 235), 35);
 
-            AjouterCarte("En service", enService.ToString(),
+            AjouterCarte(
+                "En service",
+                enService.ToString(),
                 Color.FromArgb(22, 163, 74), 290);
 
-            AjouterCarte("En panne", enPanne.ToString(),
+            AjouterCarte(
+                "En panne",
+                enPanne.ToString(),
                 Color.FromArgb(220, 38, 38), 545);
 
-            AjouterCarte("En maintenance", enMaintenance.ToString(),
+            AjouterCarte(
+                "En maintenance",
+                enMaintenance.ToString(),
                 Color.FromArgb(217, 119, 6), 800);
 
-            AjouterCarte("Hors service", horsService.ToString(),
+            AjouterCarte(
+                "Hors service",
+                horsService.ToString(),
                 Color.FromArgb(107, 114, 128), 35, 270);
 
             Button voir = new Button
@@ -279,6 +324,7 @@ namespace GestionMaintenance.UI
             };
 
             voir.FlatAppearance.BorderSize = 0;
+
             voir.Click += (s, e) => AfficherEquipements();
 
             contenu.Controls.Add(voir);
@@ -322,12 +368,16 @@ namespace GestionMaintenance.UI
             contenu.Controls.Add(carte);
         }
 
-        // ================= EQUIPEMENTS =================
+        // =========================================
+        // EQUIPEMENTS
+        // =========================================
 
         private void AfficherEquipements()
         {
             contenu.Controls.Clear();
-            contenu.Controls.Add(CreerTitre("Gestion des équipements"));
+
+            contenu.Controls.Add(
+                CreerTitre("Gestion des équipements"));
 
             Label sousTitre = new Label
             {
@@ -351,15 +401,19 @@ namespace GestionMaintenance.UI
             contenu.Controls.Add(recherche);
 
             Button ajouter = CreerBouton(
-                "Ajouter", 355, Color.FromArgb(22, 163, 74));
+                "Ajouter", 355,
+                Color.FromArgb(22, 163, 74));
 
-            Button modifier = CreerBouton("Modifier", 485, bleu);
+            Button modifier = CreerBouton(
+                "Modifier", 485, bleu);
 
             Button supprimer = CreerBouton(
-                "Supprimer", 615, Color.FromArgb(220, 38, 38));
+                "Supprimer", 615,
+                Color.FromArgb(220, 38, 38));
 
             Button exporter = CreerBouton(
-                "Exporter PDF", 745, Color.FromArgb(185, 28, 28));
+                "Exporter PDF", 745,
+                Color.FromArgb(185, 28, 28));
 
             ajouter.Click += BtnAjouter_Click;
             modifier.Click += BtnModifier_Click;
@@ -386,6 +440,7 @@ namespace GestionMaintenance.UI
             tableau.BorderStyle = BorderStyle.None;
             tableau.ReadOnly = true;
             tableau.MultiSelect = false;
+
             tableau.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
 
@@ -399,6 +454,7 @@ namespace GestionMaintenance.UI
 
             tableau.ColumnHeadersDefaultCellStyle.BackColor = sombre;
             tableau.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+
             tableau.ColumnHeadersDefaultCellStyle.Font =
                 new Font("Segoe UI", 10, FontStyle.Bold);
 
@@ -433,6 +489,7 @@ namespace GestionMaintenance.UI
             };
 
             bouton.FlatAppearance.BorderSize = 0;
+
             return bouton;
         }
 
@@ -472,7 +529,9 @@ namespace GestionMaintenance.UI
                 tableau.Columns["Statut"].HeaderText = "Statut";
         }
 
-        private void Recherche_TextChanged(object? sender, EventArgs e)
+        private void Recherche_TextChanged(
+            object? sender,
+            EventArgs e)
         {
             string terme = recherche.Text.Trim();
 
@@ -496,13 +555,18 @@ namespace GestionMaintenance.UI
 
         private int? ObtenirIdSelectionne()
         {
-            if (tableau.CurrentRow?.DataBoundItem is Equipement equipement)
+            if (tableau.CurrentRow?.DataBoundItem
+                is Equipement equipement)
+            {
                 return equipement.Id;
+            }
 
             return null;
         }
 
-        // ================= CHANGEMENT DU STATUT =================
+        // =========================================
+        // CHANGEMENT DU STATUT
+        // =========================================
 
         private void AppliquerStatut(
             Equipement equipement,
@@ -531,7 +595,9 @@ namespace GestionMaintenance.UI
             }
         }
 
-        // ================= AJOUTER =================
+        // =========================================
+        // AJOUTER EQUIPEMENT
+        // =========================================
 
         private void BtnAjouter_Click(object? sender, EventArgs e)
         {
@@ -544,9 +610,12 @@ namespace GestionMaintenance.UI
             {
                 using var db = CreerContexte();
 
-                var nouvelEquipement = formulaire.EquipementCree!;
+                var nouvelEquipement =
+                    formulaire.EquipementCree!;
 
-                AppliquerStatut(nouvelEquipement, formulaire.StatutSelectionne);
+                AppliquerStatut(
+                    nouvelEquipement,
+                    formulaire.StatutSelectionne);
 
                 db.Equipements.Add(nouvelEquipement);
                 db.SaveChanges();
@@ -570,7 +639,9 @@ namespace GestionMaintenance.UI
             }
         }
 
-        // ================= MODIFIER =================
+        // =========================================
+        // MODIFIER EQUIPEMENT
+        // =========================================
 
         private void BtnModifier_Click(object? sender, EventArgs e)
         {
@@ -597,7 +668,8 @@ namespace GestionMaintenance.UI
                     return;
                 }
 
-                using var formulaire = new FormEquipement(equipement);
+                using var formulaire =
+                    new FormEquipement(equipement);
 
                 if (formulaire.ShowDialog(this) != DialogResult.OK)
                     return;
@@ -611,7 +683,9 @@ namespace GestionMaintenance.UI
                 equipement.Localisation =
                     formulaire.EquipementCree.Localisation;
 
-                AppliquerStatut(equipement, formulaire.StatutSelectionne);
+                AppliquerStatut(
+                    equipement,
+                    formulaire.StatutSelectionne);
 
                 db.SaveChanges();
 
@@ -634,7 +708,9 @@ namespace GestionMaintenance.UI
             }
         }
 
-        // ================= SUPPRIMER =================
+        // =========================================
+        // SUPPRIMER EQUIPEMENT
+        // =========================================
 
         private void BtnSupprimer_Click(object? sender, EventArgs e)
         {
@@ -692,7 +768,9 @@ namespace GestionMaintenance.UI
             }
         }
 
-        // ================= EXPORTER PDF =================
+        // =========================================
+        // EXPORTER PDF
+        // =========================================
 
         private void BtnExporterPdf_Click(object? sender, EventArgs e)
         {
@@ -716,10 +794,11 @@ namespace GestionMaintenance.UI
             using SaveFileDialog dialogue = new SaveFileDialog
             {
                 Title = "Enregistrer le rapport PDF",
-                Filter = "Fichier PDF (.pdf)|.pdf",
+                Filter = "Fichier PDF (.pdf)|*.pdf",
                 DefaultExt = "pdf",
                 AddExtension = true,
-                FileName = $"Rapport_Equipements_{DateTime.Now:yyyyMMdd_HHmm}.pdf"
+                FileName =
+                    $"Rapport_Equipements_{DateTime.Now:yyyyMMdd_HHmm}.pdf"
             };
 
             if (dialogue.ShowDialog(this) != DialogResult.OK)
@@ -741,7 +820,6 @@ namespace GestionMaintenance.UI
                             .FontFamily("Lato", "Arial")
                             .FontSize(8));
 
-                        // En-tête du rapport
                         page.Header().Column(column =>
                         {
                             column.Item()
@@ -756,11 +834,13 @@ namespace GestionMaintenance.UI
                                 .FontColor("#2563EB");
 
                             column.Item()
-                                .Text($"Date du rapport : {DateTime.Now:dd/MM/yyyy HH:mm}")
+                                .Text(
+                                    $"Date du rapport : {DateTime.Now:dd/MM/yyyy HH:mm}")
                                 .FontSize(9);
 
                             column.Item()
-                                .Text($"Nombre total d'équipements : {equipements.Count}")
+                                .Text(
+                                    $"Nombre total d'équipements : {equipements.Count}")
                                 .FontSize(9)
                                 .Bold();
 
@@ -770,7 +850,6 @@ namespace GestionMaintenance.UI
                                 .LineColor("#D1D5DB");
                         });
 
-                        // Tableau des équipements
                         page.Content().Table(table =>
                         {
                             table.ColumnsDefinition(columns =>
@@ -835,7 +914,6 @@ namespace GestionMaintenance.UI
                             }
                         });
 
-                        // Pied de page
                         page.Footer()
                             .AlignRight()
                             .Text(text =>
@@ -848,7 +926,6 @@ namespace GestionMaintenance.UI
                     });
                 }).GeneratePdf(dialogue.FileName);
 
-                // Vérifier que le PDF a bien été créé
                 if (!File.Exists(dialogue.FileName))
                 {
                     MessageBox.Show(
@@ -860,7 +937,6 @@ namespace GestionMaintenance.UI
                     return;
                 }
 
-                // Confirmer la création
                 MessageBox.Show(
                     "Le rapport PDF a été créé avec succès !\n\nEmplacement :\n"
                     + dialogue.FileName,
@@ -868,7 +944,6 @@ namespace GestionMaintenance.UI
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                // Ouvrir le PDF avec l'application associée à Windows
                 try
                 {
                     System.Diagnostics.Process.Start(
@@ -897,7 +972,9 @@ namespace GestionMaintenance.UI
             }
         }
 
-        // ================= CONVERSIONS POUR LE PDF =================
+        // =========================================
+        // CONVERSIONS PDF
+        // =========================================
 
         private static string FormatValeur(object? valeur)
         {
@@ -909,8 +986,11 @@ namespace GestionMaintenance.UI
             if (valeur == null)
                 return "";
 
-            if (DateTime.TryParse(valeur.ToString(), out DateTime date))
+            if (DateTime.TryParse(
+                valeur.ToString(), out DateTime date))
+            {
                 return date.ToString("dd/MM/yyyy");
+            }
 
             return valeur.ToString() ?? "";
         }
@@ -934,7 +1014,9 @@ namespace GestionMaintenance.UI
             return valeur.ToString() ?? "";
         }
 
-        // ================= STYLE DU TABLEAU PDF =================
+        // =========================================
+        // STYLE TABLEAU PDF
+        // =========================================
 
         private static IContainer CelluleEntete(IContainer container)
         {
