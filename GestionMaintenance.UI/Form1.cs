@@ -271,104 +271,19 @@ namespace GestionMaintenance.UI
         // ================= DASHBOARD =================
 
         private void AfficherDashboard()
-        {
-            contenu.Controls.Clear();
-            contenu.Controls.Add(CreerTitre("Tableau de bord"));
+{
+    contenu.Controls.Clear();
 
-            Label sousTitre = new Label
-            {
-                Text = "Vue générale de votre activité",
-                Location = new Point(35, 70),
-                AutoSize = true,
-                ForeColor = Color.Gray
-            };
+    var dashboard = new DashboardControl(
+        CreerContexte,
+        AfficherEquipements,
+        AfficherInterventions)
+    {
+        Dock = DockStyle.Fill
+    };
 
-            contenu.Controls.Add(sousTitre);
-
-            int total = listeEquipements.Count;
-
-            int enService = listeEquipements.Count(
-                e => e.Statut == StatutEquipement.EnService);
-
-            int enPanne = listeEquipements.Count(
-                e => e.Statut == StatutEquipement.EnPanne);
-
-            int enMaintenance = listeEquipements.Count(
-                e => e.Statut == StatutEquipement.EnMaintenance);
-
-            int horsService = listeEquipements.Count(
-                e => e.Statut == StatutEquipement.HorsService);
-
-            AjouterCarte("Total équipements", total.ToString(),
-                Color.FromArgb(37, 99, 235), 35);
-
-            AjouterCarte("En service", enService.ToString(),
-                Color.FromArgb(22, 163, 74), 290);
-
-            AjouterCarte("En panne", enPanne.ToString(),
-                Color.FromArgb(220, 38, 38), 545);
-
-            AjouterCarte("En maintenance", enMaintenance.ToString(),
-                Color.FromArgb(217, 119, 6), 800);
-
-            AjouterCarte("Hors service", horsService.ToString(),
-                Color.FromArgb(107, 114, 128), 35, 270);
-
-            Button voir = new Button
-            {
-                Text = "Consulter les équipements",
-                Location = new Point(35, 410),
-                Size = new Size(240, 45),
-                BackColor = bleu,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Cursor = Cursors.Hand
-            };
-
-            voir.FlatAppearance.BorderSize = 0;
-            voir.Click += (s, e) => AfficherEquipements();
-
-            contenu.Controls.Add(voir);
-        }
-
-        private void AjouterCarte(
-            string titre,
-            string valeur,
-            Color couleur,
-            int x,
-            int y = 125)
-        {
-            Panel carte = new Panel
-            {
-                Location = new Point(x, y),
-                Size = new Size(220, 105),
-                BackColor = Color.White,
-                BorderStyle = BorderStyle.FixedSingle
-            };
-
-            Label lblTitre = new Label
-            {
-                Text = titre,
-                Location = new Point(15, 15),
-                AutoSize = true,
-                ForeColor = Color.Gray
-            };
-
-            Label lblValeur = new Label
-            {
-                Text = valeur,
-                Location = new Point(15, 45),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 25, FontStyle.Bold),
-                ForeColor = couleur
-            };
-
-            carte.Controls.Add(lblTitre);
-            carte.Controls.Add(lblValeur);
-
-            contenu.Controls.Add(carte);
-        }
-
+    contenu.Controls.Add(dashboard);
+}
         // ================= EQUIPEMENTS =================
 
         private void AfficherEquipements()

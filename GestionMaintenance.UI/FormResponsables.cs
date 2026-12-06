@@ -1,4 +1,4 @@
-#nullable enable
+﻿#nullable enable
 
 using System;
 using System.Drawing;
@@ -79,7 +79,7 @@ namespace GestionMaintenance.UI
 
             page.Controls.Add(new Label
             {
-                Text = "Gérer les responsables de maintenance et leurs services",
+                Text = "GÃ©rer les responsables de maintenance et leurs services",
                 ForeColor = Color.Gray,
                 AutoSize = true,
                 Location = new Point(30, 62)
@@ -200,7 +200,7 @@ namespace GestionMaintenance.UI
             tableau.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = nameof(LigneResponsable.Telephone),
-                HeaderText = "Téléphone",
+                HeaderText = "TÃ©lÃ©phone",
                 FillWeight = 90
             });
 
@@ -313,8 +313,8 @@ namespace GestionMaintenance.UI
                 {
                     MessageBox.Show(
                         emailExiste
-                            ? "Cette adresse email est déjà utilisée."
-                            : "Ce numéro de téléphone est déjà utilisé.",
+                            ? "Cette adresse email est dÃ©jÃ  utilisÃ©e."
+                            : "Ce numÃ©ro de tÃ©lÃ©phone est dÃ©jÃ  utilisÃ©.",
                         "Doublon",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -341,8 +341,8 @@ namespace GestionMaintenance.UI
                 ChargerResponsables();
 
                 MessageBox.Show(
-                    "Le responsable a été ajouté avec succès.",
-                    "Enregistrement réussi",
+                    "Le responsable a Ã©tÃ© ajoutÃ© avec succÃ¨s.",
+                    "Enregistrement rÃ©ussi",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
@@ -362,7 +362,7 @@ namespace GestionMaintenance.UI
 
             if (id == null)
             {
-                MessageBox.Show("Sélectionnez un responsable.");
+                MessageBox.Show("SÃ©lectionnez un responsable.");
                 return;
             }
 
@@ -401,8 +401,8 @@ namespace GestionMaintenance.UI
                 {
                     MessageBox.Show(
                         emailExiste
-                            ? "Cette adresse email est déjà utilisée."
-                            : "Ce numéro de téléphone est déjà utilisé.",
+                            ? "Cette adresse email est dÃ©jÃ  utilisÃ©e."
+                            : "Ce numÃ©ro de tÃ©lÃ©phone est dÃ©jÃ  utilisÃ©.",
                         "Doublon",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -419,8 +419,8 @@ namespace GestionMaintenance.UI
                 ChargerResponsables();
 
                 MessageBox.Show(
-                    "Responsable modifié avec succès.",
-                    "Modification réussie",
+                    "Responsable modifiÃ© avec succÃ¨s.",
+                    "Modification rÃ©ussie",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
@@ -440,7 +440,7 @@ namespace GestionMaintenance.UI
 
             if (id == null)
             {
-                MessageBox.Show("Sélectionnez un responsable.");
+                MessageBox.Show("SÃ©lectionnez un responsable.");
                 return;
             }
 
@@ -470,17 +470,17 @@ namespace GestionMaintenance.UI
                 ChargerResponsables();
 
                 MessageBox.Show(
-                    "Responsable supprimé avec succès.",
-                    "Suppression réussie",
+                    "Responsable supprimÃ© avec succÃ¨s.",
+                    "Suppression rÃ©ussie",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
             catch (DbUpdateException)
             {
                 MessageBox.Show(
-                    "Suppression impossible : ce responsable est peut-être " +
-                    "associé à une intervention.",
-                    "Suppression refusée",
+                    "Suppression impossible : ce responsable est peut-Ãªtre " +
+                    "associÃ© Ã  une intervention.",
+                    "Suppression refusÃ©e",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
@@ -529,7 +529,7 @@ namespace GestionMaintenance.UI
                 ? "Nouveau responsable"
                 : "Modifier un responsable";
 
-            Size = new Size(560, 720);
+            ClientSize = new Size(544, 635);
             MinimumSize = new Size(540, 650);
 
             StartPosition = FormStartPosition.CenterParent;
@@ -558,15 +558,18 @@ namespace GestionMaintenance.UI
         {
             var entete = new Panel
             {
-                Dock = DockStyle.Top,
-                Height = 85,
+                Location = new Point(0, 0),
+                Size = new Size(ClientSize.Width, 85),
+                Anchor = AnchorStyles.Top |
+                         AnchorStyles.Left |
+                         AnchorStyles.Right,
                 BackColor = Color.FromArgb(24, 35, 55)
             };
 
             entete.Controls.Add(new Label
             {
                 Text = responsable == null
-                    ? "Créer un profil responsable"
+                    ? "CrÃ©er un profil responsable"
                     : "Modifier le profil responsable",
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI", 15, FontStyle.Bold),
@@ -576,25 +579,29 @@ namespace GestionMaintenance.UI
 
             var contenu = new Panel
             {
-                Dock = DockStyle.Fill,
+                Location = new Point(0, 85),
+                Size = new Size(ClientSize.Width, ClientSize.Height - 85),
+                Anchor = AnchorStyles.Top |
+                         AnchorStyles.Bottom |
+                         AnchorStyles.Left |
+                         AnchorStyles.Right,
                 AutoScroll = true,
                 BackColor = Color.FromArgb(245, 247, 250)
             };
 
             Controls.Add(contenu);
             Controls.Add(entete);
-            entete.BringToFront();
 
             int y = 20;
 
             AjouterChamp(contenu, "Nom", txtNom, ref y);
-            AjouterChamp(contenu, "Prénom", txtPrenom, ref y);
+            AjouterChamp(contenu, "PrÃ©nom", txtPrenom, ref y);
             AjouterChamp(contenu, "Adresse email", txtEmail, ref y);
 
             txtTelephone.Mask = "00 000 000";
             txtTelephone.PromptChar = '_';
 
-            AjouterChamp(contenu, "Téléphone", txtTelephone, ref y);
+            AjouterChamp(contenu, "TÃ©lÃ©phone", txtTelephone, ref y);
             AjouterChamp(contenu, "Service", txtService, ref y);
 
             chkConfirmer.Text =
@@ -677,8 +684,8 @@ namespace GestionMaintenance.UI
             if (!NomValide(NomSaisi) || !NomValide(PrenomSaisi))
             {
                 MessageBox.Show(
-                    "Le nom et le prénom doivent contenir entre " +
-                    "2 et 50 caractères valides.",
+                    "Le nom et le prÃ©nom doivent contenir entre " +
+                    "2 et 50 caractÃ¨res valides.",
                     "Validation",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -696,11 +703,10 @@ namespace GestionMaintenance.UI
                     MessageBoxIcon.Warning);
                 return;
             }
-
-            if (TelephoneSaisi.Length != 8)
+            if (TelephoneSaisi.Length !=8)
             {
                 MessageBox.Show(
-                    "Le téléphone doit contenir exactement 8 chiffres.",
+                    "Le tÃ©lÃ©phone doit contenir exactement 8 chiffres.",
                     "Validation",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -742,7 +748,9 @@ namespace GestionMaintenance.UI
                        c == ' ' ||
                        c == '-' ||
                        c == '\'' ||
-                       c == '’');
+                       c == ' ');
         }
     }
 }
+
+
