@@ -97,7 +97,7 @@ L'application permet de générer un rapport PDF contenant les informations rela
 
 ## 📸 Aperçu de l'application
 
-Cette section présente les principales interfaces de MaintenancePro à travers des captures d'écran réelles de l'application.
+Les captures suivantes présentent les principales interfaces de MaintenancePro.
 
 ### 📊 Tableau de bord
 
@@ -231,48 +231,52 @@ gestion-maintenance.db
 
 ## 👥 Répartition des tâches au sein de l'équipe
 
-Le développement de MaintenancePro a été organisé autour de trois axes principaux afin de répartir les responsabilités entre les membres de l'équipe.
+Le développement de MaintenancePro a été réparti entre trois membres, chacun étant responsable d'un axe fonctionnel et technique du projet.
 
-### 1. Mouhamed Fraj — Architecture et gestion des équipements
+### 1. Tasnim Chihaoui — Architecture et gestion des équipements
 
 *Responsabilités :*
-- Mise en place de l'architecture générale du projet.
+- Conception et mise en place de l'architecture générale du projet.
+- Organisation de la structure et des différentes couches de l'application.
 - Configuration de SQLite et d'Entity Framework Core.
 - Gestion des migrations de la base de données.
 - Développement de l'interface principale.
 - Développement du tableau de bord et des statistiques.
-- Gestion des équipements : ajout, consultation, modification et suppression.
-- Recherche et persistance des données.
+- Développement du module de gestion des équipements.
+- Implémentation des opérations d'ajout, de consultation, de modification et de suppression.
+- Mise en place de la recherche et de la persistance des données relatives aux équipements.
 
-### 2. Rania Berrajah — Gestion des techniciens et des responsables
+### 2. Mouhamed Fraj — Gestion des techniciens et des responsables
 
 *Responsabilités :*
-- Conception et développement du module des techniciens.
+- Conception et développement du module de gestion des techniciens.
 - Gestion des informations personnelles et professionnelles.
 - Gestion des spécialités et des taux horaires.
-- Développement du module des responsables.
-- Mise en place des opérations CRUD.
+- Développement du module de gestion des responsables.
+- Implémentation des opérations CRUD.
 - Validation des formulaires et gestion des erreurs.
+- Organisation et suivi des informations relatives aux techniciens et aux responsables.
 - Tests des fonctionnalités développées.
 
-### 3. Tasnim Chihaoui — Gestion des interventions et des pièces détachées
+### 3. Rania Berrajah — Gestion des interventions et des pièces détachées
 
 *Responsabilités :*
-- Conception et développement du module des interventions.
+- Conception et développement du module de gestion des interventions.
 - Gestion des interventions préventives et correctives.
-- Suivi des statuts des interventions.
-- Développement du module des pièces détachées.
+- Suivi des différents statuts des interventions.
+- Gestion des informations relatives aux interventions.
+- Développement du module de gestion des pièces détachées.
 - Gestion des entrées et sorties du stock.
-- Mise en place des alertes de stock.
-- Tests et vérification de la cohérence des données.
+- Mise en place des seuils et des alertes de stock.
+- Vérification de la cohérence des données liées aux interventions et aux pièces détachées.
+- Tests des fonctionnalités développées.
 
 ### Travail collaboratif
 
 Les trois membres ont également participé aux activités communes :
-
 - Intégration des différents modules.
 - Vérification de la cohérence entre les interfaces et la base de données.
-- Tests fonctionnels.
+- Tests fonctionnels de l'application.
 - Correction des anomalies.
 - Documentation et préparation du dépôt GitHub.
 
@@ -314,7 +318,6 @@ dotnet run --project GestionMaintenance.UI/GestionMaintenance.UI.csproj
 ## 🔮 Perspectives d'amélioration
 
 Plusieurs évolutions peuvent être envisagées :
-
 - Ajouter un système d'authentification et de gestion des rôles.
 - Développer des notifications avancées.
 - Enrichir les statistiques et les rapports.
@@ -327,9 +330,9 @@ Plusieurs évolutions peuvent être envisagées :
 
 Projet académique réalisé en équipe de trois membres :
 
-- *Mouhamed Fraj*
-- *Rania Berrajah*
-- *Tasnim Chihaoui*
+- *Tasnim Chihaoui* — Architecture et gestion des équipements.
+- *Mouhamed Fraj* — Gestion des techniciens et des responsables.
+- *Rania Berrajah* — Gestion des interventions et des pièces détachées.
 
 *Dépôt GitHub :*
 
