@@ -1,169 +1,303 @@
-# 🛠️ Gestion des Équipements et Maintenance
+# 🛠️ MaintenancePro — Application de gestion de maintenance
 
-Application de bureau développée en *C# et .NET*, avec une base de données *SQLite*, permettant de gérer les équipements et de faciliter le suivi des opérations de maintenance.
+*MaintenancePro* est une application de bureau développée en *C# et .NET 8*, destinée à faciliter la gestion des équipements, des techniciens, des pièces détachées et des interventions de maintenance.
 
-Ce projet a pour objectif de centraliser les informations relatives aux équipements, de simplifier leur gestion et de structurer le suivi des interventions de maintenance.
+L'application propose une interface graphique moderne, un tableau de bord avec des statistiques dynamiques et une base de données SQLite permettant de conserver les informations.
 
 ---
 
 ## 📌 Présentation du projet
 
-La gestion des équipements représente un enjeu important pour les entreprises et les organisations qui souhaitent assurer le bon fonctionnement de leur matériel.
+La gestion de la maintenance représente un enjeu important pour les entreprises qui souhaitent assurer le bon fonctionnement de leurs équipements, organiser les interventions et contrôler leurs ressources.
 
-Cette application propose une solution informatique permettant de gérer les informations des équipements à travers une interface graphique Windows Forms et de stocker les données dans une base SQLite.
+MaintenancePro a pour objectif de centraliser ces opérations dans une seule application afin de simplifier le suivi des activités et d'améliorer l'organisation du travail.
 
-Le projet repose sur une architecture organisée en plusieurs couches afin de séparer les responsabilités et de faciliter la maintenance et l'évolution du code.
-
-## 🎯 Objectifs
+## 🎯 Objectifs du projet
 
 - Centraliser les informations relatives aux équipements.
-- Faciliter l'ajout, la consultation, la modification et la suppression des équipements.
-- Organiser les informations liées à la maintenance.
-- Structurer le code selon une architecture modulaire.
-- Assurer la persistance des données avec SQLite.
-- Proposer une interface graphique simple et accessible.
+- Faciliter la gestion des techniciens et des responsables.
+- Assurer le suivi des interventions de maintenance.
+- Gérer les pièces détachées et surveiller les niveaux de stock.
+- Visualiser les indicateurs importants grâce à un tableau de bord.
+- Générer des rapports PDF.
+- Garantir la persistance des données.
 
-## ✨ Fonctionnalités
+---
 
-### Gestion des équipements
-- Affichage de la liste des équipements.
-- Ajout d'un nouvel équipement.
-- Modification des informations d'un équipement.
-- Suppression d'un équipement.
-- Consultation des informations telles que la référence, la désignation, la marque et la localisation.
+## ✨ Fonctionnalités principales
 
-### Gestion de la maintenance
-- Organisation des informations relatives aux interventions.
-- Structuration des données de maintenance.
-- Suivi des informations associées aux équipements.
+### 📊 1. Tableau de bord dynamique
 
-### Gestion des données
-- Stockage des données dans une base SQLite.
-- Organisation des accès aux données à travers des repositories.
-- Séparation des règles métier et de la couche de persistance.
+Le tableau de bord offre une vue globale de l'activité de maintenance à travers des indicateurs et des représentations graphiques.
 
-Remarque : les fonctionnalités peuvent évoluer selon l'état d'implémentation des différents modules.
+*Principaux indicateurs :*
+- Nombre total d'équipements.
+- État et disponibilité des équipements.
+- Équipements en panne.
+- Suivi des interventions.
+- Alertes relatives aux stocks.
 
+*Visualisations :*
+- Diagrammes statistiques.
+- Graphiques de suivi des interventions.
+- Répartition des équipements selon leur état.
+- Alertes visuelles pour faciliter la prise de décision.
 
-## 📸 Captures d'écran
+### ⚙️ 2. Gestion des équipements
 
-### 1. Interface principale
+- Ajouter un nouvel équipement.
+- Consulter la liste des équipements.
+- Modifier les informations.
+- Supprimer un équipement.
+- Rechercher un équipement.
+- Exporter les informations des équipements au format PDF.
 
-![Interface principale](screenshots/interface-principale.png)
+### 👨‍🔧 3. Gestion des techniciens
 
-### 2. Gestion des équipements
+- Ajouter et consulter les techniciens.
+- Modifier leurs informations personnelles.
+- Gérer leurs spécialités.
+- Gérer leurs informations professionnelles.
+- Supprimer un technicien.
+- Rechercher un technicien.
 
-![Gestion des équipements](screenshots/gestion-equipements.png)
+### 🔩 4. Gestion des pièces détachées
 
-### 3. Ajout d'un équipement
+- Ajouter une pièce détachée.
+- Consulter les pièces disponibles.
+- Modifier les informations d'une pièce.
+- Supprimer une pièce.
+- Approvisionner le stock.
+- Retirer une quantité du stock.
+- Surveiller les seuils d'alerte.
+- Détecter les situations de stock insuffisant.
 
-![Ajout d'un équipement](screenshots/ajout-equipement.png)
+### 🔧 5. Gestion des interventions
 
-### 4. Modification d'un équipement
+- Ajouter une intervention.
+- Consulter les interventions.
+- Modifier et supprimer une intervention.
+- Suivre les interventions préventives et correctives.
+- Gérer les différents statuts des interventions.
+- Associer les interventions aux ressources concernées.
 
-![Modification d'un équipement](screenshots/modification-equipement.png)
+### 👥 6. Gestion des responsables
 
-### 5. Suppression d'un équipement
+- Ajouter un responsable.
+- Consulter les responsables.
+- Modifier leurs informations.
+- Supprimer un responsable.
+- Organiser les informations relatives aux responsables de maintenance.
 
-![Suppression d'un équipement](screenshots/suppression-equipement.png)
+### 📄 7. Génération de rapports PDF
+
+L'application permet de générer un rapport PDF contenant les informations relatives aux équipements, facilitant ainsi la consultation et le partage des données.
+
+---
+
+## 📸 Aperçu de l'application
+
+Les captures suivantes présentent les principales interfaces de MaintenancePro.
+
+### 📊 Tableau de bord
+
+*Vue générale des statistiques et des indicateurs de maintenance.*
+
+![Dashboard 1](screenshoots/dashboard1.png)
+
+*Visualisation des données et des statistiques.*
+
+![Dashboard 2](screenshoots/dashboard2.png)
+
+*Graphiques et indicateurs complémentaires.*
+
+![Dashboard 3](screenshoots/dashboard3.png)
+
+### ⚙️ Gestion des équipements
+
+*Interface principale de gestion des équipements.*
+
+![Gestion des équipements](screenshoots/equipements.png)
+
+*Formulaire d'ajout d'un équipement.*
+
+![Ajouter un équipement](screenshoots/ajouterequipement.png)
+
+### 👨‍🔧 Gestion des techniciens
+
+*Interface de gestion des techniciens et de leurs informations.*
+
+![Gestion des techniciens](screenshoots/techniciens.png)
+
+### 🔩 Gestion des pièces détachées
+
+*Interface de gestion des pièces détachées et du stock.*
+
+![Gestion des pièces détachées](screenshoots/pieces-detachees.png)
+
+### 🔧 Gestion des interventions
+
+*Interface de suivi et de gestion des interventions.*
+
+![Gestion des interventions](screenshoots/interventions.png)
+
+### 👥 Gestion des responsables
+
+*Interface de gestion des responsables de maintenance.*
+
+![Gestion des responsables](screenshoots/responsables.png)
+
+### 📄 Rapport PDF des équipements
+
+*Exemple de rapport généré par l'application.*
+
+![Rapport PDF des équipements](screenshoots/rapportpdfequipements.png)
+
+---
+
+## 🏗️ Architecture du projet
+
+Le projet est organisé de manière modulaire afin de séparer les responsabilités et de faciliter la maintenance du code.
+
+text
+gestion-equipements-maintenance/
+│
+├── Data/
+│   └── Contexte et configuration de la base de données
+│
+├── Enums/
+│   └── Énumérations
+│
+├── Exceptions/
+│   └── Exceptions personnalisées
+│
+├── GestionMaintenance.UI/
+│   └── Interfaces Windows Forms
+│
+├── Migrations/
+│   └── Migrations Entity Framework Core
+│
+├── Models/
+│   └── Entités métier
+│
+├── Repositories/
+│   └── Accès aux données
+│
+├── Services/
+│   └── Logique métier
+│
+├── gestion-maintenance.db
+│
+└── README.md
+
+### Organisation des composants
+
+| Composant | Responsabilité |
+|---|---|
+| Models | Représentation des entités métier |
+| Data | Configuration et gestion de la base de données |
+| Repositories | Accès et manipulation des données |
+| Services | Traitements et logique métier |
+| Enums | Définition des états et catégories |
+| Exceptions | Gestion des erreurs spécifiques |
+| Migrations | Évolution de la structure de la base |
+| UI | Interfaces graphiques et interactions utilisateur |
+
+---
 
 ## 🧰 Technologies utilisées
 
 | Technologie | Utilisation |
 |---|---|
 | C# | Langage de programmation |
-| .NET | Plateforme de développement |
-| Windows Forms | Création de l'interface graphique |
-| SQLite | Système de gestion de base de données |
-| Entity Framework Core | Accès et manipulation des données |
-| LINQ | Requêtes et manipulation des collections |
+| .NET 8 | Plateforme de développement |
+| Windows Forms | Développement de l'interface graphique |
+| SQLite | Base de données relationnelle |
+| Entity Framework Core | Mapping objet-relationnel et accès aux données |
+| LINQ | Requêtes et manipulation des données |
+| QuestPDF | Génération des rapports PDF |
 | Git | Gestion des versions |
-| GitHub | Hébergement du code source |
+| GitHub | Hébergement et collaboration |
 
-## 🏗️ Architecture du projet
-
-Le projet est organisé en plusieurs dossiers afin de garantir une meilleure séparation des responsabilités.
-
-text
-gestion-equipements-maintenance/
-│
-├── Data/
-│   └── Gestion de la base de données
-│
-├── Enums/
-│   └── Énumérations
-│
-├── Exceptions/
-│   └── Gestion des exceptions personnalisées
-│
-├── GestionMaintenance.UI/
-│   ├── Form1.cs
-│   ├── Form1.Designer.cs
-│   ├── FormEquipement.cs
-│   ├── Program.cs
-│   └── GestionMaintenance.UI.csproj
-│
-├── Migrations/
-│   └── Migrations de la base de données
-│
-├── Models/
-│   └── Classes représentant les entités métier
-│
-├── Repositories/
-│   └── Accès et manipulation des données
-│
-├── Services/
-│   └── Logique métier et traitements
-│
-├── screenshots/
-│   └── Captures d'écran de l'application
-│
-├── GestionMaintenance.csproj
-├── Program.cs
-├── gestion-maintenance.db
-├── README.md
-└── .gitignore
-
-### Description des principales couches
-
-- *Models :* contient les classes représentant les objets métier de l'application.
-- *Data :* regroupe les éléments nécessaires à la configuration et à l'accès à la base de données.
-- *Repositories :* centralise les opérations d'accès aux données.
-- *Services :* contient les traitements et les règles métier.
-- *Enums :* définit les valeurs énumérées utilisées dans l'application.
-- *Exceptions :* regroupe les exceptions personnalisées.
-- *Migrations :* conserve l'historique des évolutions du schéma de la base de données.
-- *GestionMaintenance.UI :* contient l'interface graphique Windows Forms.
+---
 
 ## 🗄️ Base de données
 
-L'application utilise *SQLite*, un système de gestion de base de données relationnelle léger qui ne nécessite pas de serveur de base de données indépendant.
+L'application utilise *SQLite* comme système de gestion de base de données.
 
-Le fichier de base de données utilisé dans le projet est :
+*Entity Framework Core* assure la communication entre les objets C# et les tables de la base de données.
+
+L'approche Code First et les migrations permettent de gérer l'évolution de la structure de la base de données.
+
+La base locale est stockée dans le fichier :
 
 text
 gestion-maintenance.db
 
-Les données sont stockées localement afin de permettre leur consultation et leur manipulation par l'application.
+---
+
+## 👥 Répartition des tâches au sein de l'équipe
+
+Le développement de MaintenancePro a été organisé autour de trois axes principaux afin de répartir les responsabilités entre les membres de l'équipe.
+
+### 1. Mouhamed Fraj — Architecture et gestion des équipements
+
+*Responsabilités :*
+- Mise en place de l'architecture générale du projet.
+- Configuration de SQLite et d'Entity Framework Core.
+- Gestion des migrations de la base de données.
+- Développement de l'interface principale.
+- Développement du tableau de bord et des statistiques.
+- Gestion des équipements : ajout, consultation, modification et suppression.
+- Recherche et persistance des données.
+
+### 2. Rania Berrajah — Gestion des techniciens et des responsables
+
+*Responsabilités :*
+- Conception et développement du module des techniciens.
+- Gestion des informations personnelles et professionnelles.
+- Gestion des spécialités et des taux horaires.
+- Développement du module des responsables.
+- Mise en place des opérations CRUD.
+- Validation des formulaires et gestion des erreurs.
+- Tests des fonctionnalités développées.
+
+### 3. Tasnim Chihaoui — Gestion des interventions et des pièces détachées
+
+*Responsabilités :*
+- Conception et développement du module des interventions.
+- Gestion des interventions préventives et correctives.
+- Suivi des statuts des interventions.
+- Développement du module des pièces détachées.
+- Gestion des entrées et sorties du stock.
+- Mise en place des alertes de stock.
+- Tests et vérification de la cohérence des données.
+
+### Travail collaboratif
+
+Les trois membres ont également participé aux activités communes :
+- Intégration des différents modules.
+- Vérification de la cohérence entre les interfaces et la base de données.
+- Tests fonctionnels.
+- Correction des anomalies.
+- Documentation et préparation du dépôt GitHub.
+
+---
 
 ## ⚙️ Installation et exécution
 
 ### Prérequis
 
-Avant de commencer, assurez-vous de disposer des éléments suivants :
-
 - Windows 10 ou Windows 11.
-- .NET SDK compatible avec le projet.
+- .NET 8 SDK.
 - Git.
-- Un environnement de développement comme Visual Studio ou Visual Studio Code.
+- Visual Studio 2022 ou Visual Studio Code.
 
 ### 1. Cloner le dépôt
 
-Ouvrir un terminal et exécuter :
-
 git clone https://github.com/raniaberrajah-lab/gestion-equipements-maintenance.git
 
-### 2. Accéder au dossier du projet
+### 2. Accéder au répertoire du projet
 
 cd gestion-equipements-maintenance
 
@@ -179,47 +313,46 @@ dotnet build GestionMaintenance.UI/GestionMaintenance.UI.csproj
 
 dotnet run --project GestionMaintenance.UI/GestionMaintenance.UI.csproj
 
-*Remarque :* l'exécution nécessite un environnement Windows compatible avec Windows Forms.
+*Remarque :* l'interface Windows Forms nécessite un environnement Windows.
 
-## 🔄 Gestion des versions
+---
 
-Le projet utilise Git pour le suivi des modifications et GitHub pour l'hébergement du code source.
+## 🔮 Perspectives d'amélioration
 
-Quelques commandes utiles :
+Plusieurs évolutions peuvent être envisagées :
 
-git status
-git add .
-git commit -m "Description des modifications"
-git push
+- Ajouter un système d'authentification et de gestion des rôles.
+- Développer des notifications avancées.
+- Enrichir les statistiques et les rapports.
+- Améliorer la planification des interventions.
+- Ajouter de nouvelles fonctionnalités de suivi et de traçabilité.
 
-## 🚀 Améliorations envisagées
+---
 
-Plusieurs évolutions peuvent être envisagées pour enrichir l'application :
+## 👨‍💻 Équipe de développement
 
-- Ajouter un système d'authentification.
-- Améliorer la recherche et le filtrage des équipements.
-- Développer un tableau de bord statistique.
-- Ajouter des notifications pour les opérations de maintenance.
-- Améliorer le suivi de l'historique des interventions.
-- Mettre en place une gestion avancée des utilisateurs et des rôles.
-- Améliorer l'ergonomie et le design de l'interface.
+Projet académique réalisé en équipe de trois membres :
 
-## 👨‍💻 Auteur
+- *Mouhamed Fraj*
+- *Rania Berrajah*
+- *Tasnim Chihaoui*
 
-*Mouhamed Fraj* *Rania berrajah*  *tasnim chihaoui*
+*Dépôt GitHub :*
 
-- GitHub : [@mohamedfraj2004](https://github.com/mohamedfraj2004)
- 
+[GestionMaintenance — GitHub](https://github.com/raniaberrajah-lab/gestion-equipements-maintenance)
+
+---
 
 ## 📄 Licence
 
-Ce projet est réalisé dans un cadre académique et pédagogique.
-
-Toute utilisation, modification ou redistribution doit respecter les conditions applicables au projet et à ses éventuelles dépendances.
+Projet réalisé dans un cadre académique et pédagogique.
 
 ---
 
 <p align="center">
-  <strong>Gestion des Équipements et Maintenance</strong><br>
-  Développé avec C# • .NET • SQLite
+
+*MaintenancePro — Simplifier la gestion, optimiser la maintenance.*
+
+Développé avec ❤️ en C# • .NET 8 • Windows Forms • SQLite • Entity Framework Core
+
 </p>
