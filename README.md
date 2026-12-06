@@ -1,16 +1,16 @@
 # 🛠️ MaintenancePro — Application de gestion de maintenance
 
-*MaintenancePro* est une application de bureau développée en *C# et .NET 8*, destinée à faciliter la gestion des équipements, des techniciens, des pièces détachées et des interventions de maintenance.
+*MaintenancePro* est une application de bureau développée en *C# et .NET 8*, destinée à faciliter la gestion des équipements, des techniciens, des pièces détachées, des responsables et des interventions de maintenance.
 
-L'application propose une interface graphique moderne, un tableau de bord avec des statistiques dynamiques et une base de données SQLite permettant de conserver les informations.
+L'application propose une interface graphique moderne, un tableau de bord avec des statistiques dynamiques et une base de données SQLite permettant d'assurer la persistance des informations.
 
 ---
 
 ## 📌 Présentation du projet
 
-La gestion de la maintenance représente un enjeu important pour les entreprises qui souhaitent assurer le bon fonctionnement de leurs équipements, organiser les interventions et contrôler leurs ressources.
+La gestion de la maintenance représente un enjeu important pour les organisations qui souhaitent garantir le bon fonctionnement de leurs équipements, organiser les interventions et optimiser l'utilisation de leurs ressources.
 
-MaintenancePro a pour objectif de centraliser ces opérations dans une seule application afin de simplifier le suivi des activités et d'améliorer l'organisation du travail.
+*MaintenancePro* a été conçue pour centraliser ces opérations dans une seule application afin de simplifier le suivi des activités de maintenance, améliorer l'organisation du travail et faciliter la prise de décision.
 
 ## 🎯 Objectifs du projet
 
@@ -37,7 +37,7 @@ Le tableau de bord offre une vue globale de l'activité de maintenance à traver
 - Suivi des interventions.
 - Alertes relatives aux stocks.
 
-*Visualisations :*
+*Visualisations graphiques :*
 - Diagrammes statistiques.
 - Graphiques de suivi des interventions.
 - Répartition des équipements selon leur état.
@@ -97,61 +97,51 @@ L'application permet de générer un rapport PDF contenant les informations rela
 
 ## 📸 Aperçu de l'application
 
-Les captures suivantes présentent les principales interfaces de MaintenancePro.
+Cette section présente les principales interfaces de MaintenancePro à travers des captures d'écran réelles de l'application.
 
 ### 📊 Tableau de bord
 
-*Vue générale des statistiques et des indicateurs de maintenance.*
+*Vue générale des indicateurs de maintenance*
 
-![Dashboard 1](screenshoots/dashboard1.png)
+![Dashboard 1](./screenshots/dasboard1.png)
 
-*Visualisation des données et des statistiques.*
+*Statistiques et visualisations*
 
-![Dashboard 2](screenshoots/dashboard2.png)
+![Dashboard 2](./screenshots/dashboard2.png)
 
-*Graphiques et indicateurs complémentaires.*
+*Graphiques et indicateurs complémentaires*
 
-![Dashboard 3](screenshoots/dashboard3.png)
+![Dashboard 3](./screenshots/dashboard3.PNG)
+
+---
 
 ### ⚙️ Gestion des équipements
 
-*Interface principale de gestion des équipements.*
+![Gestion des équipements](./screenshots/equipements.PNG)
 
-![Gestion des équipements](screenshoots/equipements.png)
+### ➕ Ajouter un équipement
 
-*Formulaire d'ajout d'un équipement.*
-
-![Ajouter un équipement](screenshoots/ajouterequipement.png)
+![Formulaire d'ajout d'un équipement](./screenshots/ajouterequipement.PNG)
 
 ### 👨‍🔧 Gestion des techniciens
 
-*Interface de gestion des techniciens et de leurs informations.*
-
-![Gestion des techniciens](screenshoots/techniciens.png)
+![Gestion des techniciens](./screenshots/techniciens.PNG)
 
 ### 🔩 Gestion des pièces détachées
 
-*Interface de gestion des pièces détachées et du stock.*
-
-![Gestion des pièces détachées](screenshoots/pieces-detachees.png)
+![Gestion des pièces détachées](./screenshots/pieces-detachees.PNG)
 
 ### 🔧 Gestion des interventions
 
-*Interface de suivi et de gestion des interventions.*
-
-![Gestion des interventions](screenshoots/interventions.png)
+![Gestion des interventions](./screenshots/interventions.PNG)
 
 ### 👥 Gestion des responsables
 
-*Interface de gestion des responsables de maintenance.*
-
-![Gestion des responsables](screenshoots/responsables.png)
+![Gestion des responsables](./screenshots/responsables.PNG)
 
 ### 📄 Rapport PDF des équipements
 
-*Exemple de rapport généré par l'application.*
-
-![Rapport PDF des équipements](screenshoots/rapportpdfequipements.png)
+![Rapport PDF des équipements](./screenshots/rapportpdfequipements.PNG)
 
 ---
 
@@ -185,6 +175,9 @@ gestion-equipements-maintenance/
 │
 ├── Services/
 │   └── Logique métier
+│
+├── screenshots/
+│   └── Captures d'écran de l'application
 │
 ├── gestion-maintenance.db
 │
@@ -276,6 +269,7 @@ Le développement de MaintenancePro a été organisé autour de trois axes princ
 ### Travail collaboratif
 
 Les trois membres ont également participé aux activités communes :
+
 - Intégration des différents modules.
 - Vérification de la cohérence entre les interfaces et la base de données.
 - Tests fonctionnels.
