@@ -1,133 +1,200 @@
 using Microsoft.EntityFrameworkCore;
+using GestionMaintenance;
 
-namespace GestionMaintenance.Data
+namespace GestionMaintenance.Data;
+
+public class AppDbContext : DbContext
 {
-    public class AppDbContext : DbContext
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options)
-            : base(options)
+    }
+
+    // =========================================
+    // TABLES
+    // =========================================
+
+    public DbSet<Equipement> Equipements { get; set; } = null!;
+    public DbSet<Technicien> Techniciens { get; set; } = null!;
+    public DbSet<ResponsableMaintenance> ResponsablesMaintenance { get; set; } = null!;
+    public DbSet<PieceDetachee> PiecesDetachees { get; set; } = null!;
+    public DbSet<Intervention> Interventions { get; set; } = null!;
+    public DbSet<LignePiece> LignesPieces { get; set; } = null!;
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // =========================================
+        // PERSONNES : TECHNICIENS ET RESPONSABLES
+        // =========================================
+
+        modelBuilder.Entity<Personne>(entity =>
         {
-        }
+            entity.ToTable("Personnes");
 
-        // =========================================
-        // TABLES DE LA BASE DE DONNEES
-        // =========================================
+            entity.HasKey(p => p.Id);
 
-        public DbSet<Equipement> Equipements { get; set; } = null!;
-        public DbSet<Technicien> Techniciens { get; set; } = null!;
-        public DbSet<PieceDetachee> PiecesDetachees { get; set; } = null!;
-        public DbSet<Intervention> Interventions { get; set; } = null!;
+            entity.Ignore(p => p.NomComplet);
 
-        // =========================================
-        // CONFIGURATION DES ENTITES
-        // =========================================
+            // Utiliser la colonne existante dans SQLite
+            entity.HasDiscriminator<string>("Discriminator")
+                .HasValue<Technicien>("Technicien")
+                .HasValue<ResponsableMaintenance>("ResponsableMaintenance");
+        });
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        // TECHNICIENS
+        modelBuilder.Entity<Technicien>(entity =>
         {
-            base.OnModelCreating(modelBuilder);
+            entity.Ignore(t => t.Planning);
+        });
 
-            // =========================================
-            // PERSONNES ET TECHNICIENS
-            // =========================================
+        // RESPONSABLES DE MAINTENANCE
+        modelBuilder.Entity<ResponsableMaintenance>(entity =>
+        {
+            entity.Property(r => r.Service)
+                .IsRequired();
+        });
 
-            modelBuilder.Entity<Personne>(entity =>
-            {
-                entity.HasKey(p => p.Id);
-                entity.ToTable("Personnes");
-                entity.Ignore(p => p.NomComplet);
-            });
+        // =========================================
+        // EQUIPEMENTS
+        // =========================================
 
-            modelBuilder.Entity<Technicien>(entity =>
-            {
-                entity.ToTable("Personnes");
-                entity.Ignore(t => t.Planning);
-            });
+        modelBuilder.Entity<Equipement>(entity =>
+        {
+            entity.ToTable("Equipements");
 
-            // =========================================
-            // EQUIPEMENTS
-            // =========================================
+            entity.HasKey(e => e.Id);
 
-            modelBuilder.Entity<Equipement>(entity =>
-            {
-                entity.ToTable("Equipements");
+            entity.HasIndex(e => e.Reference)
+                .IsUnique();
 
-                entity.HasKey(e => e.Id);
+            entity.Property(e => e.Reference)
+                .IsRequired();
 
-                entity.HasIndex(e => e.Reference)
-                      .IsUnique();
+            entity.Property(e => e.Designation)
+                .IsRequired();
 
-                entity.Property(e => e.Reference)
-                      .IsRequired();
+            // Navigation privée vers les interventions
+            entity.Ignore(e => e.Interventions);
 
-                entity.Property(e => e.Designation)
-                      .IsRequired();
+            entity.HasMany<Intervention>("_interventions")
+                .WithOne(i => i.Equipement)
+                .HasForeignKey("EquipementId")
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
 
-                // Navigation non enregistrée directement
-                entity.Ignore(e => e.Interventions);
-            });
+            entity.Navigation("_interventions")
+                .UsePropertyAccessMode(PropertyAccessMode.Field);
+        });
 
-            // =========================================
-            // PIECES DETACHEES
-            // =========================================
+        // =========================================
+        // PIECES DETACHEES
+        // =========================================
 
-            modelBuilder.Entity<PieceDetachee>(entity =>
-            {
-                entity.ToTable("PiecesDetachees");
+        modelBuilder.Entity<PieceDetachee>(entity =>
+        {
+            entity.ToTable("PiecesDetachees");
 
-                entity.HasKey(p => p.Id);
+            entity.HasKey(p => p.Id);
 
-                entity.Property(p => p.Reference)
-                      .IsRequired();
+            entity.HasIndex(p => p.Reference)
+                .IsUnique();
 
-                entity.Property(p => p.Designation)
-                      .IsRequired();
-            });
+            entity.Property(p => p.Reference)
+                .IsRequired();
 
-            // =========================================
-            // INTERVENTIONS
-            // =========================================
+            entity.Property(p => p.Designation)
+                .IsRequired();
+        });
 
-            modelBuilder.Entity<Intervention>(entity =>
-            {
-                entity.ToTable("Interventions");
+        // =========================================
+        // INTERVENTIONS : HERITAGE TPH
+        // =========================================
 
-                entity.HasKey(i => i.Id);
+        modelBuilder.Entity<Intervention>(entity =>
+        {
+            entity.ToTable("Interventions");
 
-                // Héritage TPH
-                entity.HasDiscriminator<string>("Discriminator")
-                      .HasValue<InterventionPreventive>("PREVENTIVE")
-                      .HasValue<InterventionCorrective>("CORRECTIVE");
+            entity.HasKey(i => i.Id);
 
-                // Propriétés calculées ou non persistées
-                entity.Ignore(i => i.TypeIntervention);
-                entity.Ignore(i => i.CreneauPrevu);
-                entity.Ignore(i => i.DureeReelleHeures);
-                entity.Ignore(i => i.CoutPieces);
-                entity.Ignore(i => i.CoutMainOeuvreReel);
-                entity.Ignore(i => i.CoutReel);
-                entity.Ignore(i => i.CoutEstime);
-                entity.Ignore(i => i.CoutSupplementaire);
-                entity.Ignore(i => i.Pieces);
+            entity.HasDiscriminator<string>("Discriminator")
+                .HasValue<InterventionPreventive>("PREVENTIVE")
+                .HasValue<InterventionCorrective>("CORRECTIVE");
 
-                // Navigations temporairement ignorées
-                entity.Ignore(i => i.Equipement);
-                entity.Ignore(i => i.Technicien);
-                entity.Ignore(i => i.PlanifieePar);
-            });
+            // Propriétés calculées
+            entity.Ignore(i => i.TypeIntervention);
+            entity.Ignore(i => i.CreneauPrevu);
+            entity.Ignore(i => i.DureeReelleHeures);
+            entity.Ignore(i => i.CoutPieces);
+            entity.Ignore(i => i.CoutMainOeuvreReel);
+            entity.Ignore(i => i.CoutReel);
+            entity.Ignore(i => i.CoutEstime);
+            entity.Ignore(i => i.CoutSupplementaire);
+            entity.Ignore(i => i.Pieces);
 
-            // =========================================
-            // PROPRIETES DES CLASSES FILLES
-            // =========================================
+            // Equipement :
+            // configuré dans Entity<Equipement> avec _interventions
 
-            modelBuilder.Entity<InterventionCorrective>(entity =>
-            {
-                entity.Ignore(i => i.HeuresArret);
-            });
+            // Technicien
+            entity.HasOne(i => i.Technicien)
+                .WithMany()
+                .HasForeignKey("TechnicienId")
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<InterventionPreventive>(entity =>
-            {
-                entity.Ignore(i => i.DateProchaine);
-            });
-        }
+            // Responsable de maintenance
+            entity.HasOne(i => i.PlanifieePar)
+                .WithMany()
+                .HasForeignKey("ResponsableMaintenanceId")
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Lignes de pièces consommées
+            entity.HasMany<LignePiece>("_pieces")
+                .WithOne()
+                .HasForeignKey("InterventionId")
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.Navigation("_pieces")
+                .UsePropertyAccessMode(PropertyAccessMode.Field);
+        });
+
+        // =========================================
+        // INTERVENTION CORRECTIVE
+        // =========================================
+
+        modelBuilder.Entity<InterventionCorrective>(entity =>
+        {
+            entity.Ignore(i => i.HeuresArret);
+        });
+
+        // =========================================
+        // INTERVENTION PREVENTIVE
+        // =========================================
+
+        modelBuilder.Entity<InterventionPreventive>(entity =>
+        {
+            entity.Ignore(i => i.DateProchaine);
+        });
+
+        // =========================================
+        // LIGNES DE PIECES
+        // =========================================
+
+        modelBuilder.Entity<LignePiece>(entity =>
+        {
+            entity.ToTable("LignesPieces");
+
+            entity.HasKey(l => l.Id);
+
+            entity.Ignore(l => l.Montant);
+
+            entity.HasOne(l => l.Piece)
+                .WithMany()
+                .HasForeignKey(l => l.PieceDetacheeId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
+        });
     }
 }

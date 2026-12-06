@@ -86,19 +86,61 @@ namespace GestionMaintenance.Migrations
                     b.Property<double>("DureePrevueHeures")
                         .HasColumnType("REAL");
 
+                    b.Property<int>("EquipementId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Priorite")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ResponsableMaintenanceId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Statut")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("TechnicienId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("EquipementId");
+
+                    b.HasIndex("ResponsableMaintenanceId");
+
+                    b.HasIndex("TechnicienId");
 
                     b.ToTable("Interventions", (string)null);
 
                     b.HasDiscriminator<string>("Discriminator").HasValue("Intervention");
 
                     b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("GestionMaintenance.LignePiece", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("InterventionId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PieceDetacheeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("PrixUnitaireApplique")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Quantite")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InterventionId");
+
+                    b.HasIndex("PieceDetacheeId");
+
+                    b.ToTable("LignesPieces", (string)null);
                 });
 
             modelBuilder.Entity("GestionMaintenance.Personne", b =>
@@ -109,7 +151,7 @@ namespace GestionMaintenance.Migrations
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
-                        .HasMaxLength(13)
+                        .HasMaxLength(34)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Email")
@@ -162,6 +204,9 @@ namespace GestionMaintenance.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Reference")
+                        .IsUnique();
+
                     b.ToTable("PiecesDetachees", (string)null);
                 });
 
@@ -192,6 +237,17 @@ namespace GestionMaintenance.Migrations
                     b.HasDiscriminator().HasValue("PREVENTIVE");
                 });
 
+            modelBuilder.Entity("GestionMaintenance.ResponsableMaintenance", b =>
+                {
+                    b.HasBaseType("GestionMaintenance.Personne");
+
+                    b.Property<string>("Service")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasDiscriminator().HasValue("ResponsableMaintenance");
+                });
+
             modelBuilder.Entity("GestionMaintenance.Technicien", b =>
                 {
                     b.HasBaseType("GestionMaintenance.Personne");
@@ -202,9 +258,60 @@ namespace GestionMaintenance.Migrations
                     b.Property<decimal>("TauxHoraire")
                         .HasColumnType("TEXT");
 
-                    b.ToTable("Personnes", (string)null);
-
                     b.HasDiscriminator().HasValue("Technicien");
+                });
+
+            modelBuilder.Entity("GestionMaintenance.Intervention", b =>
+                {
+                    b.HasOne("GestionMaintenance.Equipement", "Equipement")
+                        .WithMany("_interventions")
+                        .HasForeignKey("EquipementId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionMaintenance.ResponsableMaintenance", "PlanifieePar")
+                        .WithMany()
+                        .HasForeignKey("ResponsableMaintenanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestionMaintenance.Technicien", "Technicien")
+                        .WithMany()
+                        .HasForeignKey("TechnicienId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Equipement");
+
+                    b.Navigation("PlanifieePar");
+
+                    b.Navigation("Technicien");
+                });
+
+            modelBuilder.Entity("GestionMaintenance.LignePiece", b =>
+                {
+                    b.HasOne("GestionMaintenance.Intervention", null)
+                        .WithMany("_pieces")
+                        .HasForeignKey("InterventionId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("GestionMaintenance.PieceDetachee", "Piece")
+                        .WithMany()
+                        .HasForeignKey("PieceDetacheeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Piece");
+                });
+
+            modelBuilder.Entity("GestionMaintenance.Equipement", b =>
+                {
+                    b.Navigation("_interventions");
+                });
+
+            modelBuilder.Entity("GestionMaintenance.Intervention", b =>
+                {
+                    b.Navigation("_pieces");
                 });
 #pragma warning restore 612, 618
         }
